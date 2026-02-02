@@ -1,0 +1,332 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* BET4AI Premium Design System */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* Core luxury palette */
+    --background: 240 10% 4%;
+    --foreground: 210 40% 96%;
+    
+    --card: 220 15% 8%;
+    --card-foreground: 210 40% 96%;
+    
+    --popover: 220 15% 8%;
+    --popover-foreground: 210 40% 96%;
+    
+    /* Primary: Cyan accent */
+    --primary: 190 100% 50%;
+    --primary-foreground: 240 10% 4%;
+    
+    /* Secondary: Deep navy */
+    --secondary: 210 50% 12%;
+    --secondary-foreground: 210 40% 96%;
+    
+    /* Muted surfaces */
+    --muted: 220 15% 15%;
+    --muted-foreground: 215 20% 65%;
+    
+    /* Accent: Gold */
+    --accent: 43 74% 49%;
+    --accent-foreground: 240 10% 4%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --border: 220 15% 18%;
+    --input: 220 15% 15%;
+    --ring: 190 100% 50%;
+    
+    --radius: 0.75rem;
+    
+    /* Extended palette */
+    --navy: 210 50% 10%;
+    --navy-light: 210 45% 15%;
+    --cyan: 190 100% 50%;
+    --cyan-glow: 190 100% 60%;
+    --gold: 43 74% 49%;
+    --gold-light: 43 74% 60%;
+    --charcoal: 240 10% 6%;
+    --charcoal-light: 240 8% 12%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(210 50% 10%) 0%, hsl(240 10% 4%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(220 15% 10%) 0%, hsl(220 15% 6%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(190 100% 50%) 0%, hsl(200 100% 45%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(43 74% 49%) 0%, hsl(35 80% 45%) 100%);
+    --gradient-dark-overlay: linear-gradient(180deg, rgba(10, 10, 15, 0.7) 0%, rgba(10, 10, 15, 0.95) 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-glow-cyan: 0 0 30px rgba(0, 212, 255, 0.3);
+    --shadow-glow-gold: 0 0 30px rgba(212, 175, 55, 0.3);
+    
+    /* Glass effect */
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    
+    /* Typography */
+    --font-display: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    
+    --sidebar-background: 220 15% 6%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 190 100% 50%;
+    --sidebar-primary-foreground: 240 10% 4%;
+    --sidebar-accent: 220 15% 12%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 190 100% 50%;
+  }
+
+  .dark {
+    --background: 240 10% 4%;
+    --foreground: 210 40% 96%;
+    --card: 220 15% 8%;
+    --card-foreground: 210 40% 96%;
+    --popover: 220 15% 8%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 190 100% 50%;
+    --primary-foreground: 240 10% 4%;
+    --secondary: 210 50% 12%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 220 15% 15%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 43 74% 49%;
+    --accent-foreground: 240 10% 4%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 15% 18%;
+    --input: 220 15% 15%;
+    --ring: 190 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  /* Glass card effect */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+  }
+  
+  /* Premium button styles */
+  .btn-primary {
+    @apply px-8 py-4 rounded-xl font-semibold text-base transition-all duration-300;
+    background: var(--gradient-accent);
+    color: hsl(var(--primary-foreground));
+    box-shadow: var(--shadow-glow-cyan);
+  }
+  
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 40px rgba(0, 212, 255, 0.5);
+  }
+  
+  .btn-secondary {
+    @apply px-8 py-4 rounded-xl font-semibold text-base transition-all duration-300;
+    background: transparent;
+    border: 1px solid hsl(var(--primary));
+    color: hsl(var(--primary));
+  }
+  
+  .btn-secondary:hover {
+    background: hsl(var(--primary) / 0.1);
+    transform: translateY(-2px);
+  }
+  
+  .btn-gold {
+    @apply px-8 py-4 rounded-xl font-semibold text-base transition-all duration-300;
+    background: var(--gradient-gold);
+    color: hsl(var(--charcoal));
+    box-shadow: var(--shadow-glow-gold);
+  }
+  
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 40px rgba(212, 175, 55, 0.5);
+  }
+  
+  /* Metric card */
+  .metric-card {
+    @apply p-6 rounded-2xl transition-all duration-300;
+    background: var(--gradient-card);
+    border: 1px solid var(--glass-border);
+  }
+  
+  .metric-card:hover {
+    transform: translateY(-4px);
+    border-color: hsl(var(--primary) / 0.3);
+    box-shadow: var(--shadow-glow-cyan);
+  }
+  
+  /* KPI tile */
+  .kpi-tile {
+    @apply p-5 rounded-xl text-center;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+  }
+  
+  /* Section styling */
+  .section-luxury {
+    @apply py-24 px-4 md:px-8;
+  }
+  
+  .section-title {
+    @apply text-4xl md:text-5xl font-bold mb-6 tracking-tight;
+    font-family: var(--font-display);
+  }
+  
+  .section-subtitle {
+    @apply text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto;
+  }
+  
+  /* Gold accent text */
+  .text-gold {
+    color: hsl(var(--accent));
+  }
+  
+  /* Cyan accent text */
+  .text-cyan {
+    color: hsl(var(--primary));
+  }
+  
+  /* Gradient text */
+  .gradient-text {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .gradient-text-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Navigation */
+  .nav-link {
+    @apply text-muted-foreground hover:text-foreground transition-colors duration-200 text-sm font-medium;
+  }
+  
+  .nav-link-active {
+    @apply text-primary;
+  }
+  
+  /* Dashboard table */
+  .dashboard-table {
+    @apply w-full rounded-xl overflow-hidden;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+  }
+  
+  .dashboard-table th {
+    @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground;
+    background: hsl(var(--muted) / 0.5);
+  }
+  
+  .dashboard-table td {
+    @apply px-4 py-4 text-sm;
+    border-top: 1px solid var(--glass-border);
+  }
+  
+  /* FAQ accordion */
+  .faq-item {
+    @apply border-b border-border py-6;
+  }
+  
+  .faq-question {
+    @apply text-lg font-semibold flex justify-between items-center cursor-pointer;
+  }
+  
+  .faq-answer {
+    @apply mt-4 text-muted-foreground leading-relaxed;
+  }
+}
+
+@layer utilities {
+  /* Fade in animation */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  
+  .animate-fade-in-delay-1 {
+    animation: fadeIn 0.6s ease-out 0.1s forwards;
+    opacity: 0;
+  }
+  
+  .animate-fade-in-delay-2 {
+    animation: fadeIn 0.6s ease-out 0.2s forwards;
+    opacity: 0;
+  }
+  
+  .animate-fade-in-delay-3 {
+    animation: fadeIn 0.6s ease-out 0.3s forwards;
+    opacity: 0;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Glow effects */
+  .glow-cyan {
+    box-shadow: var(--shadow-glow-cyan);
+  }
+  
+  .glow-gold {
+    box-shadow: var(--shadow-glow-gold);
+  }
+  
+  /* Divider with gradient */
+  .divider-gradient {
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, hsl(var(--primary) / 0.5) 50%, transparent 100%);
+  }
+}
